@@ -219,7 +219,9 @@
   .task-date.late { color: var(--red); }
   .cal-task-chip[draggable="true"] { cursor: grab; }
   .cal-task-chip[draggable="true"]:active { cursor: grabbing; }
-  .cal-task-chip.dragging-task { opacity: 0.35; }
+  .cal-task-chip.dragging-task, .week-event-block.dragging-task { opacity: 0.35; }
+  .week-event-block[draggable="true"] { cursor: grab; }
+  .cal-drop { box-shadow: inset 0 0 0 2px var(--blue); }
   .cal-task-chip.late { border-left-width: 3px; border-left-color: var(--red) !important; font-weight: 500; }
   .task-actions { display: none; position: absolute; top: 7px; right: 7px; gap: 3px; }
   .task-card:hover .task-actions { display: flex; }
@@ -2290,22 +2292,58 @@ function sortForCalendar(tasks) {
     (time(a) < time(b) ? -1 : time(a) > time(b) ? 1 : 0));
 }
 
-function initCalendarReorder(cell) {
-  cell.querySelectorAll('.cal-task-chip').forEach(chip => {
-    chip.draggable = true;
-    let ended = false;
-    chip.addEventListener('dragstart', e => {
-      ended = false;
-      e.dataTransfer.effectAllowed = 'move';
-      e.dataTransfer.setData('text/plain', chip.dataset.taskId);
-      requestAnimationFrame(() => { if (!ended) chip.classList.add('dragging-task'); });
-    });
-    chip.addEventListener('dragend', () => {
-      ended = true;
-      chip.classList.remove('dragging-task');
-      commitCalOrder(cell);
-    });
+// dragging a task to another day
+let calDrag = null;   // { id, from } while something is being dragged
+
+function makeCalDraggable(el, task, onEnd) {
+  el.draggable = true;
+  let ended = false;
+  el.addEventListener('dragstart', e => {
+    ended = false;
+    calDrag = { id: task.id, from: task.dueDate };
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', task.id);
+    requestAnimationFrame(() => { if (!ended) el.classList.add('dragging-task'); });
   });
+  el.addEventListener('dragend', () => {
+    ended = true;
+    calDrag = null;
+    el.classList.remove('dragging-task');
+    document.querySelectorAll('.cal-drop').forEach(x => x.classList.remove('cal-drop'));
+    if (onEnd) onEnd();
+  });
+}
+
+function makeDayDropTarget(el, ds) {
+  const fromElsewhere = () => calDrag && calDrag.from !== ds;
+  el.addEventListener('dragover', e => {
+    if (!fromElsewhere()) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    el.classList.add('cal-drop');
+  });
+  el.addEventListener('dragleave', e => {
+    if (!el.contains(e.relatedTarget)) el.classList.remove('cal-drop');
+  });
+  el.addEventListener('drop', e => {
+    if (!fromElsewhere()) return;
+    e.preventDefault();
+    moveTaskToDate(calDrag.id, ds);
+  });
+}
+
+// only the date changes, start and end times stay put
+function moveTaskToDate(id, ds) {
+  const t = (getState().tasks||[]).find(x => x.id === id);
+  calDrag = null;
+  if (!t || t.dueDate === ds) return;
+  t.dueDate = ds;
+  delete t.calOrder;   // that position belonged to the old day
+  save();
+  renderAll();
+}
+
+function initCalendarReorder(cell) {
   cell.addEventListener('dragover', e => {
     const dragging = cell.querySelector('.cal-task-chip.dragging-task');
     if (!dragging) return;               // reordering stays within the one day
@@ -2318,8 +2356,10 @@ function initCalendarReorder(cell) {
   cell.addEventListener('drop', e => e.preventDefault());
 }
 
-function commitCalOrder(cell) {
+function commitCalOrder(cell, draggedId) {
   const state = getState();
+  const dragged = (state.tasks||[]).find(x => x.id === draggedId);
+  if (!dragged || dragged.dueDate !== cell.dataset.date) return;   // it moved to another day
   let changed = false;
   cell.querySelectorAll('.cal-task-chip').forEach((chip, i) => {
     const t = (state.tasks||[]).find(x => x.id === chip.dataset.taskId);
@@ -2370,7 +2410,9 @@ function renderMonthScroll() {
       const isToday = today.getFullYear()===y && today.getMonth()===m && today.getDate()===d;
       const cell = document.createElement('div');
       cell.className = 'cal-cell' + (isToday ? ' today' : '');
+      cell.dataset.date = ds;
       cell.innerHTML = `<div class="cal-day-num">${d}</div>`;
+      makeDayDropTarget(cell, ds);
       const dayTasks = sortForCalendar((state.tasks||[]).filter(t => t.dueDate===ds && !t.done));
       dayTasks.forEach(t => {
         const cat = (state.categories||[]).find(c => c.id===t.catId);
@@ -2385,6 +2427,7 @@ function renderMonthScroll() {
         if (isOverdue(t)) { chip.classList.add('late'); chip.title = 'Overdue — ' + t.title; }
         else chip.title = t.title;
         chip.onclick = () => openEditTask(t.id);
+        makeCalDraggable(chip, t, () => commitCalOrder(cell, t.id));
         cell.appendChild(chip);
       });
       if (dayTasks.length > 1) initCalendarReorder(cell);   // nothing to order with one
@@ -2424,6 +2467,7 @@ function renderWeekView() {
   const days = Array.from({length:7}, (_, i) => { const d = new Date(weekStart); d.setDate(weekStart.getDate()+i); return d; });
 
   const wrap = document.getElementById('cal-week-container');
+  const oldScroll = wrap.querySelector('.week-scroll')?.scrollTop;
   wrap.innerHTML = '';
 
   const outer = document.createElement('div');
@@ -2453,6 +2497,7 @@ function renderWeekView() {
     const isToday = day.toDateString() === today.toDateString();
     const col = document.createElement('div');
     col.style.cssText = 'flex:1;text-align:center;padding:8px 4px 10px;';
+    makeDayDropTarget(col, dstr(day));
     const dateEl = isToday
       ? `<div style="font-size:16px;font-weight:500;background:var(--blue);color:var(--accent-fg);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;margin:2px auto 0;">${day.getDate()}</div>`
       : `<div style="font-size:20px;font-weight:300;color:var(--text);font-family:var(--mono);margin-top:2px;">${day.getDate()}</div>`;
@@ -2473,6 +2518,7 @@ function renderWeekView() {
     const adTasks = (state.tasks||[]).filter(t => t.dueDate===ds && !t.dueTime && !t.done);
     const cell = document.createElement('div');
     cell.style.cssText = 'flex:1;border-left:1px solid var(--border);padding:3px 4px;';
+    makeDayDropTarget(cell, ds);
     adTasks.forEach(t => {
       const cat = (state.categories||[]).find(c => c.id===t.catId);
       const chip = document.createElement('div');
@@ -2480,6 +2526,7 @@ function renderWeekView() {
       chip.style.cssText = `border-color:${cat?.color||'#888'}66;border-left-color:${cat?.color||'#888'};background:${(cat?.color||'#888')}18;color:${cat?.color||'#444'};margin-bottom:3px;`;
       chip.textContent = (t.endTime ? timeRange(t) + ' · ' : '') + t.title;
       chip.onclick = () => openEditTask(t.id);
+      makeCalDraggable(chip, t);
       cell.appendChild(chip);
     });
     adRow.appendChild(cell);
@@ -2508,6 +2555,7 @@ function renderWeekView() {
 
     const dayCol = document.createElement('div');
     dayCol.style.cssText = 'flex:1;border-left:1px solid var(--border);position:relative;';
+    makeDayDropTarget(dayCol, ds);
 
     HOURS.forEach(() => {
       const slot = document.createElement('div');
@@ -2533,6 +2581,7 @@ function renderWeekView() {
       ev.textContent = timeRange(t) + '  ' + t.title;
       ev.title = timeRange(t) + ' · ' + t.title;
       ev.onclick = () => openEditTask(t.id);
+      makeCalDraggable(ev, t);
       dayCol.appendChild(ev);
     });
 
@@ -2540,7 +2589,7 @@ function renderWeekView() {
   });
 
   scrollWrap.appendChild(bodyRow);
-  requestAnimationFrame(() => { scrollWrap.scrollTop = (8 - HOURS[0]) * 60; });
+  requestAnimationFrame(() => { scrollWrap.scrollTop = oldScroll ?? (8 - HOURS[0]) * 60; });
 
   outer.appendChild(scrollWrap);
   wrap.appendChild(outer);
