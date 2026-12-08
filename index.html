@@ -25,8 +25,8 @@
     --green: #2d7a4f; --green-bg: #eef8f2; --green-border: #bfe3cd; --green-tint: #2d7a4f14;
     --blue: #1a56a0;
     --grid-line: rgba(0,0,0,0.07);
-    --cal-line: #d3cfc3;       /* calendar rules: must read against white AND --surface2 */
-    --accent-fg: #ffffff;      /* text/icons sitting on a --text coloured fill */
+    --cal-line: #d3cfc3;       /* calendar lines, has to show on both backgrounds */
+    --accent-fg: #ffffff;      /* text on dark buttons */
     --today-bg: #f0f4ff;
     --shadow: rgba(0,0,0,0.08);
     --radius: 10px; --font: 'DM Sans', sans-serif; --mono: 'DM Mono', monospace;
@@ -82,7 +82,7 @@
   #canvas { position: fixed; top: 52px; left: 0; right: 0; bottom: 0; overflow: auto; display: none; }
   #canvas-inner { position: relative; width: 3000px; height: 2000px; }
 
-  /* URGENT BAR — sits below topbar, overlay views push down to avoid it */
+  /* urgent bar */
   .urgent-bar { position: fixed; top: 52px; left: 0; right: 0; z-index: 250; background: var(--red-bg); border-bottom: 1px solid var(--red-border); padding: 7px 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .urgent-bar-label { font-size: 11px; font-weight: 500; color: var(--red); text-transform: uppercase; letter-spacing: 0.06em; }
   .urgent-chip { font-size: 11px; padding: 3px 8px; border-radius: 5px; background: var(--surface); border: 1px solid var(--red-border); color: var(--red); cursor: pointer; }
@@ -122,7 +122,7 @@
   .group-footer { padding: 8px; border-top: 1px solid var(--border); flex-shrink: 0; }
   .add-task-btn { width: 100%; padding: 7px; border: 1.5px dashed var(--border); border-radius: 7px; background: none; color: var(--text3); font-size: 12px; font-family: var(--font); cursor: pointer; transition: all 0.15s; }
   .add-task-btn:hover { border-color: var(--text3); color: var(--text2); background: var(--surface2); }
-  /* RESIZE HANDLES — all four edges + all four corners */
+  /* resize handles */
   .rz { position: absolute; z-index: 10; }
   .rz-n { top: -3px; left: 12px; right: 12px; height: 8px; cursor: n-resize; }
   .rz-s { bottom: -3px; left: 12px; right: 12px; height: 8px; cursor: s-resize; }
@@ -132,15 +132,15 @@
   .rz-ne { top: -3px; right: -3px; width: 15px; height: 15px; cursor: ne-resize; z-index: 11; }
   .rz-sw { bottom: -3px; left: -3px; width: 15px; height: 15px; cursor: sw-resize; z-index: 11; }
   .rz-se { bottom: -3px; right: -3px; width: 15px; height: 15px; cursor: se-resize; z-index: 11; }
-  /* subtle grip so the corner stays discoverable */
+  /* little corner grip */
   .rz-se::after { content: ''; position: absolute; right: 4px; bottom: 4px; width: 6px; height: 6px; border-right: 2px solid var(--border); border-bottom: 2px solid var(--border); border-radius: 1px; }
   .class-group:hover .rz-se::after { border-color: var(--text3); }
   .collapsed .rz { display: none; }
 
-  /* NOTE REVEAL */
+  /* notes button */
   .note-toggle { display: flex; align-items: center; gap: 5px; width: 100%; margin-top: 8px; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface2); color: var(--text2); font-size: 11px; font-weight: 500; font-family: var(--font); cursor: pointer; transition: all 0.12s; }
   .note-toggle:hover { border-color: var(--text3); color: var(--text); }
-  /* the note button picks up the task's priority colour so an urgent note reads as urgent */
+  /* notes button matches priority color */
   .priority-red .note-toggle    { background: var(--red-tint);    border-color: var(--red-border);    color: var(--red); }
   .priority-yellow .note-toggle { background: var(--yellow-tint); border-color: var(--yellow-border); color: var(--yellow); }
   .priority-green .note-toggle  { background: var(--green-tint);  border-color: var(--green-border);  color: var(--green); }
@@ -154,7 +154,7 @@
   .note-body { display: none; margin-top: 6px; padding: 8px 10px; border-radius: 6px; background: var(--surface2); border: 1px solid var(--border); font-size: 12px; line-height: 1.45; color: var(--text2); white-space: pre-wrap; overflow-wrap: anywhere; }
   .note-body.open { display: block; }
 
-  /* SUBCATEGORY + GRADE-WEIGHT EDITORS (inside modals) */
+  /* subcategory + grade weight editors */
   .editor-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
   .editor-row .form-input { margin: 0; }
   .editor-del { width: 26px; height: 26px; flex-shrink: 0; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text3); cursor: pointer; font-size: 12px; line-height: 1; }
@@ -178,12 +178,12 @@
   .toast-x { border: none; background: none; color: var(--text3); cursor: pointer; font-size: 15px; line-height: 1; padding: 2px 4px; flex-shrink: 0; }
   .toast-x:hover { color: var(--text); }
 
-  /* TOPBAR ICON BUTTONS (undo / redo / theme) */
+  /* undo / redo / theme buttons */
   .icon-btn { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--text2); cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--font); transition: all 0.12s; }
   .icon-btn:hover:not(:disabled) { background: var(--surface2); color: var(--text); }
   .icon-btn:disabled { opacity: 0.32; cursor: default; }
 
-  /* GROUP MENU (sort + columns) */
+  /* category menu */
   .group-menu { position: fixed; z-index: 600; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 34px rgba(0,0,0,0.15); padding: 6px; width: 208px; display: none; }
   .group-menu.open { display: block; }
   .group-menu-label { font-size: 10px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; padding: 7px 8px 4px; }
@@ -233,27 +233,24 @@
   .clear-done-btn { font-size: 11px; color: var(--text3); background: none; border: none; cursor: pointer; font-family: var(--font); padding: 3px 6px; border-radius: 5px; }
   .clear-done-btn:hover { background: var(--red-bg); color: var(--red); }
 
-  /* OVERLAY VIEWS — top is set dynamically by JS based on urgent bar */
+  /* overlay views (top gets set in js) */
   .overlay-view { display: none; position: fixed; top: 52px; left: 0; right: 0; bottom: 0; overflow-y: auto; padding: 20px; background: var(--bg); z-index: 100; }
   .cal-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
   .cal-title { font-size: 18px; font-weight: 500; }
   .cal-nav { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--text2); cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; }
   .cal-nav:hover { background: var(--surface2); }
-  /* Rules are drawn as real cell borders rather than 1px gaps showing the
-     container background through — a gap in --border is invisible against the
-     shaded other-month fill, and lands on fractional pixels at odd widths. */
+  /* using real borders here, 1px gaps were invisible on the grey cells */
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; background: var(--surface); border: 1px solid var(--cal-line); border-radius: var(--radius); overflow: hidden; }
   .cal-dow, .cal-cell { border-right: 1px solid var(--cal-line); border-bottom: 1px solid var(--cal-line); }
   .cal-grid > :nth-child(7n) { border-right: none; }          /* last column */
-  .cal-grid > :nth-last-child(-n+7) { border-bottom: none; }  /* last row (rows are always complete) */
+  .cal-grid > :nth-last-child(-n+7) { border-bottom: none; }
   .cal-dow { background: var(--surface2); text-align: center; padding: 8px; font-size: 11px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; }
   .cal-cell { background: var(--surface); min-height: 90px; padding: 8px; }
   .cal-cell.other-month { background: var(--surface2); }
   .cal-cell.today { background: var(--today-bg); }
   .cal-day-num { font-size: 12px; font-weight: 500; color: var(--text3); margin-bottom: 4px; font-family: var(--mono); }
   .cal-cell.today .cal-day-num { color: var(--blue); }
-  /* a faint outline on every side (colour set per chip) plus the strong left accent,
-     and a little more space between stacked chips, so same-category tasks stay distinct */
+  /* outline + spacing so same-color tasks dont blend together */
   .cal-task-chip { font-size: 10px; padding: 2px 5px; border-radius: 4px; margin-bottom: 3px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid transparent; border-left-width: 3px; }
   .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; min-height: calc(100vh - 110px); }
   .matrix-cell { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; overflow-y: auto; }
@@ -282,8 +279,7 @@
   .modal-title { font-size: 16px; font-weight: 500; margin-bottom: 18px; }
   .form-row { margin-bottom: 14px; }
   .form-label { font-size: 11px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; display: block; }
-  /* Native date and time inputs give no way to empty them, so each gets its own
-     Clear — shown only while that field actually holds something. */
+  /* date/time inputs cant be emptied on their own, hence the clear buttons */
   .field-clear { float: right; font: inherit; font-size: 10px; font-weight: 600; letter-spacing: 0.05em;
     text-transform: uppercase; color: var(--text3); background: none; border: 0; padding: 0;
     cursor: pointer; line-height: inherit; }
@@ -306,17 +302,12 @@
   .form-input:focus { border-color: var(--text3); }
   select.form-input { cursor: pointer; }
   .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .form-row-2 > div { min-width: 0; }   /* lets inputs shrink instead of pushing the dialog wider */
+  .form-row-2 > div { min-width: 0; }   /* stops inputs from stretching the dialog */
   .cat-select-wrap { position: relative; }
   .cat-select-wrap .form-input { padding-left: 30px; }
   .cat-swatch { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 11px; height: 11px; border-radius: 50%; background: #888; pointer-events: none; box-shadow: 0 0 0 2px var(--surface); }
-  /* Category colour as a rounded rim peeking out behind the white panel. The
-     frame is the coloured layer; the white body sits 5px lower with its own
-     rounded top, so the colour shows as a curved edge above it. The body does
-     the scrolling — but a classic scrollbar is NOT clipped to its own element's
-     rounded corner, and would square off the top-right. So the top 14px (the
-     corner's radius) is a white border: scrollbars always start below borders,
-     which keeps the curve clear on both sides. Top padding shrinks to match. */
+  /* colored rim behind the white panel. */
+  /* the 14px white top border is there so the scrollbar doesnt square off the corner */
   #task-modal .modal { padding: 0; overflow: hidden; display: flex; flex-direction: column;
                        background: var(--modal-accent, var(--border)); }
   #task-modal .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 10px 24px 24px;
@@ -381,8 +372,7 @@
   .planner-minical-cell.selected .planner-minical-dot { background:var(--accent-fg); }
   .planner-main { flex:1; min-width:0; }
   .planner-day-header { margin:20px 0 10px; padding-top:16px; border-top:1px solid var(--border); }
-  /* arrows pin to the column edges and the title flexes between them, so the
-     arrows never shuffle as the date text changes length */
+  /* arrows stay put when the date text changes */
   .planner-day-nav { display:flex; align-items:center; gap:8px; }
   .planner-day-title { font-size:16px; font-weight:500; flex:1; min-width:0; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .planner-add-btn { width:100%; margin-bottom:12px; }
@@ -392,7 +382,7 @@
   .planner-today-btn:hover { background:var(--blue); color:var(--accent-fg); }
   .ptb-main { font-size:14px; font-weight:500; }
   .ptb-date { font-size:12px; font-family:var(--mono); opacity:0.85; }
-  /* already looking at today: still clickable, just quieter */
+  /* dimmer when already on today */
   .planner-today-btn.on-today { border-color:var(--border); background:var(--surface); color:var(--text3); }
   .planner-today-btn.on-today:hover { background:var(--surface2); color:var(--text2); }
   .planner-allday { margin-bottom:10px; display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
@@ -414,7 +404,7 @@
   .planner-hour-row.off-hours .planner-hour-slot:hover { background:var(--border); }
   .planner-hour-row.off-hours .planner-hour-label { opacity:0.5; }
   .planner-hour-row { position:relative; }
-  /* current-time line, Google Calendar style */
+  /* current time line */
   .planner-now-line { position:absolute; left:56px; right:0; height:0; border-top:2px solid var(--red); z-index:15; pointer-events:none; }
   .planner-now-dot { position:absolute; left:-5px; top:-6px; width:10px; height:10px; border-radius:50%; background:var(--red); }
   .planner-now-time { position:absolute; left:-56px; top:-8px; width:48px; text-align:right; font-size:10px; font-family:var(--mono); font-weight:500; color:var(--red); background:var(--surface); padding-right:3px; }
@@ -425,7 +415,7 @@
   .planner-block-cb.checked { background:currentColor; opacity:0.85; }
   .planner-block-cb.checked polyline { stroke: var(--surface); }
   .planner-block-text { min-width:0; overflow:hidden; text-overflow:ellipsis; }
-  /* a block with a real duration wraps its label instead of clipping to one line */
+  /* longer blocks can wrap */
   /* drag-to-schedule */
   #planner-allday .task-card { cursor:grab; }
   #planner-allday .task-card:active { cursor:grabbing; }
@@ -433,15 +423,13 @@
   .planner-drop-hint { position:absolute; left:60px; right:8px; height:2px; background:var(--blue); z-index:20; pointer-events:none; border-radius:2px; }
   .planner-drop-hint::after { content:attr(data-time); position:absolute; left:0; top:-9px; font-size:10px; font-family:var(--mono); font-weight:500; background:var(--blue); color:var(--accent-fg); padding:1px 6px; border-radius:4px; white-space:nowrap; }
   .planner-block.has-end { align-items:flex-start; }
-  /* grab strips on a block's top and bottom edge for resizing */
+  /* resize strips */
   .pb-resize { position:absolute; left:0; right:0; height:6px; z-index:4; cursor:ns-resize; }
   .pb-resize-top { top:0; }
   .pb-resize-bottom { bottom:0; }
   .planner-block:hover .pb-resize::after { content:''; position:absolute; left:50%; top:1px; transform:translateX(-50%);
     width:22px; height:3px; border-radius:2px; background:currentColor; opacity:0.45; }
-  /* While an edge is held the rest of the planner goes inert: hour rows stop
-     lighting up and taking clicks, other blocks stop reacting, and the cursor
-     stays a resize arrow the whole way — so only the block being resized moves. */
+  /* lock everything else while resizing */
   body.planner-resizing, body.planner-resizing * { cursor: ns-resize !important; user-select: none !important; }
   body.planner-resizing .planner-hour-slot,
   body.planner-resizing .planner-block:not(.resizing) { pointer-events: none; }
@@ -449,7 +437,6 @@
   .planner-block.resizing .pb-resize::after { content:''; position:absolute; left:50%; top:1px; transform:translateX(-50%);
     width:22px; height:3px; border-radius:2px; background:currentColor; opacity:0.45; }
   .planner-block.resizing .pb-resize-bottom::after { top:auto; bottom:1px; }
-  /* each bar hugs its own edge, so even a 15-minute block keeps its label clear */
   .planner-block:hover .pb-resize-bottom::after { top:auto; bottom:1px; }
   .planner-block.has-end .planner-block-text { white-space:normal; overflow:hidden; }
   .planner-block.done-block { opacity:0.55; }
@@ -730,8 +717,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// Starter board for brand-new accounts: a short walkthrough plus a few realistic
-// examples. Built fresh each time so the demo dates are always relative to today.
+// starter board for new accounts, dates are relative to today
 function freshState() {
   const iso = (offset = 0) => {
     const x = new Date(); x.setDate(x.getDate() + offset);
@@ -741,14 +727,14 @@ function freshState() {
 
   return {
     categories: [
-      // 'Start Here' is pinned to manual order so the walkthrough stays in sequence
+      // manual sort keeps the tutorial in order
       { id:'start',   name:'Start Here',    color:'#2563eb', kind:'general',  kindLabel:'General',  x:20,  y:20,  w:340, h:470, trackGrades:false, sortMode:'manual', cols:1 },
       { id:'gen',     name:'General',       color:'#64748b', kind:'general',  kindLabel:'General',  x:380, y:20,  w:300, h:470, trackGrades:false },
       { id:'planner', name:'Daily Planner', color:'#0d9488', kind:'personal', kindLabel:'Personal', x:700, y:20,  w:300, h:225, trackGrades:false },
       { id:'class1',  name:'Example Class', color:'#d97706', kind:'class',    kindLabel:'Class',    x:700, y:265, w:300, h:225, trackGrades:true },
     ],
     tasks: [
-      // ── the walkthrough ──
+      // tutorial
       T('w1','start','👋 Tick this box to finish a task', { order:0,
         notes:'Completed tasks fade, get crossed out, and drop to the bottom. A "Clear completed" bar then appears so you can sweep them away.' }),
       T('w2','start','✋ Drag a task to reorder it', { order:1,
@@ -768,7 +754,7 @@ function freshState() {
       T('w9','start','✅ A finished task looks like this', { order:8, done:true,
         notes:'Untick it to bring it back to the top of the list.' }),
 
-      // ── everyday examples ──
+      // examples
       T('g1','gen','2:30 meeting', { type:'Meeting', dueDate:iso(0), dueTime:'14:30', priority:'yellow', quadrant:'q1',
         notes:'Anything with a date AND a time lands on the Calendar and in the Daily Planner at that exact hour. This one is today at 2:30pm — open the Planner tab to see it.' }),
       T('g2','gen','Pick up groceries', { type:'Errand', dueDate:iso(1), quadrant:'q3' }),
@@ -777,12 +763,12 @@ function freshState() {
       T('g4','gen','Plan a weekend trip', { type:'Goal', quadrant:'q4',
         notes:'Tasks with no date just live on the board. Give a task an Eisenhower quadrant while editing it and it shows up under the Matrix tab.' }),
 
-      // ── planner examples (today) ──
+      // planner examples
       T('p1','planner','Morning review', { dueDate:iso(0), dueTime:'08:00',
         notes:'In the Planner tab, pick any day on the mini calendar, then click an empty hour to drop a task straight onto that time slot.' }),
       T('p2','planner','Study block', { type:'Learning', dueDate:iso(0), dueTime:'16:00' }),
 
-      // ── class examples ──
+      // class examples
       T('c1','class1','Read chapter 4', { type:'Reading', dueDate:iso(2), priority:'yellow', quadrant:'q2' }),
       T('c2','class1','Unit test', { type:'Test / Quiz', dueDate:iso(4), priority:'red', quadrant:'q1',
         notes:'Categories of kind "Class" offer homework and test types. Tick "Track grades" while editing a category to log scores under the Grades tab.' }),
@@ -797,7 +783,7 @@ let currentUser = null;
 let saveTimeout = null;
 let unsubscribe = null;
 
-// expose to window
+// auth
 function showAuthError(e) {
   const el = document.getElementById('auth-error');
   const code = e && e.code || '';
@@ -810,7 +796,7 @@ function showAuthError(e) {
       'Couldn’t reach the sign-in service. Check your internet connection and try again.',
     'auth/popup-closed-by-user':
       'The sign-in window closed before finishing. Give it another go.',
-    'auth/cancelled-popup-request': '',   // harmless: user clicked twice
+    'auth/cancelled-popup-request': '',   // double click, ignore
   }[code];
   if (msg === '') { el.classList.remove('show'); return; }
   el.textContent = msg || ('Sign-in failed' + (code ? ' (' + code + ')' : '') + '. Please try again.');
@@ -824,7 +810,7 @@ window.signInWithGoogle = async () => {
   try {
     await signInWithPopup(auth, provider);
   } catch (e) {
-    // Phones and strict browsers often block popups — fall back to a full-page redirect
+    // popups get blocked on phones, redirect instead
     if (['auth/popup-blocked','auth/popup-closed-by-user','auth/cancelled-popup-request',
          'auth/operation-not-supported-in-this-environment'].includes(e && e.code)) {
       try { await signInWithRedirect(auth, provider); return; } catch (e2) { showAuthError(e2); return; }
@@ -833,7 +819,7 @@ window.signInWithGoogle = async () => {
   }
 };
 
-// completes the redirect flow when the user lands back on the page
+// finishes the redirect login
 getRedirectResult(auth).catch(showAuthError);
 window.signOut = async () => {
   if (unsubscribe) unsubscribe();
@@ -841,7 +827,7 @@ window.signOut = async () => {
   location.reload();
 };
 
-// ── TOAST ────────────────────────────────────────────────────────────────────
+// -- toast --
 let toastTimer = null;
 
 function hideToast() {
@@ -889,16 +875,11 @@ function setSyncStatus(s, detail) {
   wrap.style.color = s === 'error' ? 'var(--red)' : '';
 }
 
-// What the server is known to hold, as a key-order-independent string. This is
-// deliberately NOT the undo/redo `lastSnapshot`: that one tracks local edit
-// history, and letting the two share a variable meant a remote update reset the
-// undo baseline and an undo reset the sync baseline.
+// what the server currently has (separate from the undo history)
 let serverSnapshot = null;
 let lastSyncAt = null;
 
-// Firestore returns map keys in its own order, so a plain JSON.stringify of the
-// same board can differ from ours. Sorting keys makes "is this actually new?"
-// answerable instead of accidental.
+// firestore shuffles key order, so sort keys before comparing
 function stableJSON(v) {
   if (Array.isArray(v)) return '[' + v.map(stableJSON).join(',') + ']';
   if (v && typeof v === 'object') {
@@ -907,19 +888,19 @@ function stableJSON(v) {
   return JSON.stringify(v === undefined ? null : v);
 }
 
-// Applies a board received from the server. Returns true if anything changed.
+// apply a board from the server
 function applyRemote(remote, why) {
   if (!remote) return false;
   const incoming = stableJSON(remote);
-  if (incoming === serverSnapshot) return false;    // already have it (incl. our own echo)
+  if (incoming === serverSnapshot) return false;    // nothing new
   serverSnapshot = incoming;
   lastSyncAt = Date.now();
-  if (stableJSON(state) === incoming) return false; // identical board, nothing to redraw
+  if (stableJSON(state) === incoming) return false;
   try {
     state = remote;
     state.collapsed = state.collapsed || {};
     state.grades = state.grades || {};
-    resetHistory();            // history from another device's board isn't ours to undo
+    resetHistory();            // cant undo another devices changes
     renderAll();
   } catch (e) {
     console.error('[sync] applying remote board failed:', e);
@@ -937,32 +918,27 @@ async function loadUserData(uid) {
     const data = snap.data();
     state = data.state || freshState();
   } else {
-    state = freshState();          // brand-new account: seed the walkthrough board
+    state = freshState();          // new user
     await setDoc(ref, { state });
   }
   serverSnapshot = stableJSON(state);
   lastSyncAt = Date.now();
 
-  // Live sync. An update that arrives while this tab has edits of its own still
-  // waiting to save used to be thrown away here — and Firestore never re-sends
-  // it, which left the tab stale until a reload. Now it is held and applied as
-  // soon as our own save settles.
+  // live sync
   unsubscribe = onSnapshot(ref, (snap) => {
     if (!snap.exists()) return;
-    // Firestore replays our own write to us the moment it's issued, before the
-    // server has acknowledged it. That echo is this tab's own edit, not news.
+    // this is just our own write echoing back
     if (snap.metadata.hasPendingWrites) return;
     const remote = snap.data().state;
     if (!remote) return;
-    if (stableJSON(remote) === serverSnapshot) return;   // already accounted for
-    if (saveTimeout) {                 // redrawing now would drop our unsaved edits, so
-      pendingRemote = remote;          // hold it and reconcile once our save lands
+    if (stableJSON(remote) === serverSnapshot) return;
+    if (saveTimeout) {                 // we have unsaved edits,
+      pendingRemote = remote;          // deal with it after the save
       return;
     }
     applyRemote(remote, 'listener');
   }, (err) => {
-    // A dropped listener is silent otherwise, and the poller below is then the
-    // only thing keeping the board current.
+    // if the listener dies the polling still covers us
     console.error('[sync] live listener stopped:', err);
     setSyncStatus('error', 'Live updates disconnected — this tab will re-check every 20 seconds.');
   });
@@ -975,44 +951,34 @@ function saveToFirebase() {
   saveTimeout = setTimeout(async () => {
     const previousServerSnapshot = serverSnapshot;
     try {
-      // The JSON round-trip drops any keys whose value is undefined. Firestore
-      // rejects the whole write if even one exists, which would silently lose
-      // everything typed since the last successful save.
+      // stringify drops undefined values. firestore fails the whole write on those.
       const payload = JSON.parse(JSON.stringify(state));
-      // Claim this as the server's content *before* awaiting the write. The echo
-      // of our own save can reach the listener before setDoc resolves, and a
-      // serverSnapshot still holding the old board at that instant made this
-      // tab's own edit look like another tab's — the spurious "reload" prompt.
+      // set this before awaiting or our own save looks like another tab
       serverSnapshot = stableJSON(payload);
       await setDoc(doc(db, 'users', currentUser.uid), { state: payload });
       lastSyncAt = Date.now();
       setSyncStatus('synced');
     } catch(e) {
-      serverSnapshot = previousServerSnapshot;   // the write never landed
+      serverSnapshot = previousServerSnapshot;
       if (e && e.code === 'resource-exhausted') {
-        noteQuotaExhausted();                // says "daily allowance", not a raw error string
+        noteQuotaExhausted();
       } else {
         setSyncStatus('error', e && e.message ? e.message : String(e));
       }
       console.error('Save failed:', e);
     }
     saveTimeout = null;
-    // An update arrived mid-save. Our write has now overwritten it, so ask the
-    // server what the truth is rather than trusting the copy we held.
+    // something came in while saving, go check
     if (pendingRemote) { pendingRemote = null; refreshFromServer(); }
   }, 800);
 }
 
-// ── keeping in step without a reload ─────────────────────────────────────────
-// The live listener covers the normal case, but an update that lands while a save
-// is pending is dropped and never re-sent, and a backgrounded tab's connection can
-// be suspended. So the server is also re-read when a save settles, when the tab
-// comes back into view, and on a slow timer — never mid-drag or mid-dialog.
+// -- sync --
+// backup polling in case the live listener misses something
 let pendingRemote = null;
 let refreshInFlight = false;
 
-// Once the project's daily Firestore allowance is gone, every further request
-// fails the same way, so stop asking for a while instead of hammering it.
+// hit the daily limit? back off for a while
 const QUOTA_COOLDOWN_MS = 15 * 60 * 1000;
 let quotaHitAt = 0;
 const quotaCoolingDown = () => quotaHitAt && (Date.now() - quotaHitAt < QUOTA_COOLDOWN_MS);
@@ -1028,24 +994,22 @@ function noteQuotaExhausted() {
 }
 
 async function refreshFromServer(why = 'timer') {
-  if (!currentUser || saveTimeout) return;      // a save in flight settles first
-  if (midInteraction()) return;                 // don't yank the board out from under a drag
+  if (!currentUser || saveTimeout) return;
+  if (midInteraction()) return;                 // not mid-drag
   if (refreshInFlight || quotaCoolingDown()) return;
   refreshInFlight = true;
   try {
-    // getDocFromServer, NOT getDoc: while a listener is attached the SDK treats
-    // its cache as current, so getDoc can keep handing back the same stale board
-    // forever — which is exactly why polling alone didn't help.
+    // has to be FromServer, getDoc just returns the cached copy
     let snap;
     try {
       snap = await getDocFromServer(doc(db, 'users', currentUser.uid));
     } catch (e) {
-      if (e && e.code === 'unavailable') return;   // offline; the listener catches up later
+      if (e && e.code === 'unavailable') return;   // offline
       if (e && e.code === 'resource-exhausted') { noteQuotaExhausted(); return; }
       throw e;
     }
     if (!snap.exists()) return;
-    quotaHitAt = 0;                                // a request got through; we're back
+    quotaHitAt = 0;
     applyRemote(snap.data().state, why);
   } catch (e) {
     console.error('[sync] refresh failed:', e);
@@ -1054,9 +1018,7 @@ async function refreshFromServer(why = 'timer') {
   }
 }
 
-// Each poll downloads the whole board, so it runs at a brisk pace only while the
-// tab is actually being used and backs right off when it isn't. The live listener
-// is what keeps things instant; this is just the net under it.
+// poll fast while in use, slow when idle (each poll downloads everything)
 const POLL_ACTIVE_MS = 10000;
 const POLL_IDLE_MS   = 60000;
 const ACTIVE_WINDOW_MS = 2 * 60 * 1000;
@@ -1075,7 +1037,7 @@ function scheduleNextPoll() {
 
 function markActive() {
   lastActivityAt = Date.now();
-  if (pollMode === 'idle') scheduleNextPoll();   // returning to the tab shouldn't wait out a slow tick
+  if (pollMode === 'idle') scheduleNextPoll();
 }
 ['pointerdown','keydown','wheel','touchstart'].forEach(ev =>
   document.addEventListener(ev, markActive, { passive: true, capture: true }));
@@ -1089,8 +1051,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('focus', () => refreshFromServer('window focus'));
 window.addEventListener('online', () => { quotaHitAt = 0; refreshFromServer('back online'); });
 
-// So the next round of "is it syncing?" is one command instead of guesswork:
-// run  __sync()  in the browser console.
+// debugging: run __sync() in the console
 window.__sync = () => ({
   signedIn: !!currentUser,
   listenerAttached: !!unsubscribe,
@@ -1099,7 +1060,7 @@ window.__sync = () => ({
   heldRemoteUpdate: !!pendingRemote,
   blockedByInteraction: midInteraction(),
   localMatchesServer: stableJSON(state) === serverSnapshot,
-  pollMode,                                  // 'active' = every 10s, 'idle' = every 60s
+  pollMode,
   dailyLimitHit: !!quotaCoolingDown(),
   forceCheckNow: () => refreshFromServer('manual'),
 });
@@ -1117,8 +1078,7 @@ onAuthStateChanged(auth, async (user) => {
     try {
       await loadUserData(user.uid);
     } catch (e) {
-      // most likely Firestore security rules denying access — say so instead of
-      // dropping the user on a blank board
+      // probably the firestore rules
       document.getElementById('auth-screen').style.display = 'flex';
       document.getElementById('topbar').style.display = 'none';
       document.getElementById('canvas').style.display = 'none';
@@ -1128,8 +1088,7 @@ onAuthStateChanged(auth, async (user) => {
         code === 'permission-denied'
           ? 'Signed in, but this app isn’t allowed to load your data. (Owner: check the Firestore security rules for the users collection.)'
         : code === 'resource-exhausted'
-          // not the user's fault and not fixable by reloading — the project's daily
-          // free allowance is spent, and it resets on its own
+          // daily quota used up, reloading wont help
           ? 'Signed in, but this app has used up its daily allowance, so your board can’t load right now. Nothing has been lost — it resets automatically, so try again later today.'
         : code === 'unavailable'
           ? 'Signed in, but your board couldn’t be reached. Check your internet connection and reload.'
@@ -1138,7 +1097,7 @@ onAuthStateChanged(auth, async (user) => {
       console.error(e);
       return;
     }
-    resetHistory();      // start history from the freshly loaded state
+    resetHistory();
     renderAll();
   } else {
     currentUser = null;
@@ -1148,12 +1107,11 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
-// ── helpers ──────────────────────────────────────────────────────────────────
+// -- helpers --
 function getState() { return state; }
 
-// ── UNDO / REDO ──────────────────────────────────────────────────────────────
-// Every mutation in the app funnels through save(), so history hooks in there:
-// the snapshot taken before the current change becomes the undo target.
+// -- undo / redo --
+// everything goes through save() so history lives there
 const HISTORY_LIMIT = 60;
 let undoStack = [], redoStack = [], lastSnapshot = null;
 
@@ -1163,7 +1121,7 @@ function resetHistory() { undoStack = []; redoStack = []; lastSnapshot = snap();
 
 function save() {
   const now = snap();
-  if (lastSnapshot !== null && lastSnapshot !== now) {   // skip no-op saves
+  if (lastSnapshot !== null && lastSnapshot !== now) {
     undoStack.push(lastSnapshot);
     if (undoStack.length > HISTORY_LIMIT) undoStack.shift();
     redoStack = [];
@@ -1180,7 +1138,7 @@ function applyHistory(from, to) {
   state = JSON.parse(restored);
   lastSnapshot = restored;
   updateHistoryButtons();
-  saveToFirebase();      // persist, but do not record this as a new edit
+  saveToFirebase();      // save without adding to history
   renderAll();
 }
 function undo() { applyHistory(undoStack, redoStack); }
@@ -1192,7 +1150,7 @@ function updateHistoryButtons() {
   if (r) r.disabled = !redoStack.length;
 }
 
-// ── THEME ────────────────────────────────────────────────────────────────────
+// -- theme --
 function currentTheme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
 
 function applyTheme(t, persist) {
@@ -1206,10 +1164,10 @@ function applyTheme(t, persist) {
   if (persist) { try { localStorage.setItem('board-theme', t); } catch(e) {} }
 }
 function toggleTheme() { applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); }
-applyTheme(currentTheme(), false);   // sync the button icon with what the head script set
+applyTheme(currentTheme(), false);
 
-// ── NOTES ────────────────────────────────────────────────────────────────────
-const expandedNotes = new Set();     // survives re-renders, not persisted
+// -- notes --
+const expandedNotes = new Set();     // not saved
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -1241,7 +1199,7 @@ const TYPE_SETS = {
 const KIND_LABELS = { class:'Class', general:'General', project:'Project', personal:'Personal', reminder:'Reminders' };
 const CHECK_SVG = '<svg width="9" height="7" viewBox="0 0 9 7" fill="none"><polyline points="1,3.5 3.5,6 8,1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-// ── VIEW ─────────────────────────────────────────────────────────────────────
+// -- views --
 let currentView = 'board';
 function switchView(v) {
   currentView = v;
@@ -1256,7 +1214,7 @@ function switchView(v) {
   if (v === 'planner') renderPlannerView();
 }
 
-// ── BOARD ────────────────────────────────────────────────────────────────────
+// -- board --
 function updateUrgentBar(state) {
   const redTasks = (state.tasks||[]).filter(t => t.priority === 'red' && !t.done);
   const ub = document.getElementById('urgent-bar');
@@ -1280,9 +1238,7 @@ function renderBoard() {
   if (!state.categories) return;
   const inner = document.getElementById('canvas-inner');
 
-  // Every render rebuilds the task lists from scratch, which would snap each one
-  // back to the top. Remember how far each was scrolled and put it back, so
-  // deleting or ticking a task leaves you where you were looking.
+  // keep each lists scroll position through re-renders
   const scrollMemo = {};
   inner.querySelectorAll('.group-tasks').forEach(el => {
     if (el.scrollTop) scrollMemo[el.id] = el.scrollTop;
@@ -1297,10 +1253,10 @@ function renderBoard() {
 
   for (const id in scrollMemo) {
     const el = document.getElementById(id);
-    if (el) el.scrollTop = scrollMemo[id];   // browser clamps if the list got shorter
+    if (el) el.scrollTop = scrollMemo[id];
   }
 
-  // groups have no max size, so grow the canvas to keep every edge reachable
+  // grow canvas to fit big groups
   let maxR = 0, maxB = 0;
   state.categories.forEach(c => {
     maxR = Math.max(maxR, (c.x ?? 20) + (c.w ?? 260));
@@ -1310,7 +1266,7 @@ function renderBoard() {
   inner.style.height = Math.max(2000, maxB + 400) + 'px';
 }
 
-// ── SNAP GRID ────────────────────────────────────────────────────────────────
+// -- snap grid --
 function gridSize() { return Number(getState().gridSize) || 0; }
 function gridSnap(v) { const g = gridSize(); return g ? Math.round(v / g) * g : v; }
 function gridSnapMin(v, min) { const g = gridSize(); return g ? Math.max(min, Math.round(v / g) * g) : Math.max(min, v); }
@@ -1324,7 +1280,7 @@ function applyGridToCanvas() {
   if (sel) sel.value = String(g);
 }
 
-// Turning the grid on tidies what's already there, which is the whole point of it.
+// tidy existing groups when the grid turns on
 function setGridSize(v) {
   const state = getState();
   state.gridSize = Number(v) || 0;
@@ -1338,7 +1294,7 @@ function setGridSize(v) {
   save(); renderBoard();
 }
 
-// ── task ordering: manual / date / importance ────────────────────────────────
+// -- task sorting --
 const SORT_LABELS = { manual:'Manual order', date:'Date', priority:'Importance' };
 const PRIORITY_RANK = { red:0, yellow:1, green:2, '':3 };
 const FAR_DATE = '9999-99-99', FAR_TIME = '99:99';
@@ -1353,22 +1309,21 @@ function sortTasksFor(cat, tasks) {
   };
   const byPriority = (a,b) => PRIORITY_RANK[a.priority||''] - PRIORITY_RANK[b.priority||''];
   return [...tasks].sort((a,b) => {
-    if (a.done !== b.done) return a.done ? 1 : -1;   // completed always sink
+    if (a.done !== b.done) return a.done ? 1 : -1;   // done goes to the bottom
     if (mode === 'manual') return (a.order ?? Infinity) - (b.order ?? Infinity);
     if (mode === 'date') return byDate(a,b) || byPriority(a,b);
     return byPriority(a,b) || byDate(a,b);
   });
 }
 
-// Which card should the dragged one land in front of? In a single column that is
-// purely vertical; only with real side-by-side columns does x decide within a row.
+// where the dragged card should go. x only matters with multiple columns
 function getDragAfterElement(container, x, y, cols) {
   let closest = null, closestDist = Infinity;
   container.querySelectorAll('.task-card:not(.dragging-task)').forEach(el => {
     const b = el.getBoundingClientRect();
     const cx = b.left + b.width/2, cy = b.top + b.height/2;
     const sameRow = cols > 1 && Math.abs(y - cy) < b.height/2;
-    if (!(sameRow ? x < cx : y < cy)) return;        // pointer is past this card
+    if (!(sameRow ? x < cx : y < cy)) return;
     const d = (x-cx)**2 + (y-cy)**2;
     if (d < closestDist) { closestDist = d; closest = el; }
   });
@@ -1383,7 +1338,7 @@ function initTaskReorder(container, cat) {
       ended = false;
       e.dataTransfer.effectAllowed = 'move';
       e.dataTransfer.setData('text/plain', card.dataset.taskId);
-      // guarded so a drag that ends within the same frame can't leave it dimmed
+      // check ended or the card can get stuck faded
       requestAnimationFrame(() => { if (!ended) card.classList.add('dragging-task'); });
     });
     card.addEventListener('dragend', () => {
@@ -1394,8 +1349,7 @@ function initTaskReorder(container, cat) {
   });
 
   container.addEventListener('dragover', e => {
-    // look the card up globally so it can cross between subcategory sections,
-    // but only accept it inside the category it came from
+    // can move between subcategories, not between categories
     const dragging = document.querySelector('.dragging-task');
     if (!dragging) return;
     if (dragging.closest('.group-tasks') !== container.closest('.group-tasks')) return;
@@ -1408,8 +1362,7 @@ function initTaskReorder(container, cat) {
   container.addEventListener('drop', e => e.preventDefault());
 }
 
-// Walks every section in the category so order is continuous across them, and
-// a card's subcategory follows whichever section it now sits in.
+// save the new order, and the subcategory it landed in
 function commitTaskOrder(groupEl, cat) {
   if (!groupEl) return;
   const state = getState();
@@ -1421,12 +1374,12 @@ function commitTaskOrder(groupEl, cat) {
       if (t) { t.order = i++; if (sub) t.subId = sub; else delete t.subId; }
     });
   });
-  cat.sortMode = 'manual';                            // hand-placing implies manual order
+  cat.sortMode = 'manual';                            // dragging means manual sort
   save();
   renderBoard();
 }
 
-// ── group menu ───────────────────────────────────────────────────────────────
+// -- group menu --
 function closeGroupMenu() { document.getElementById('group-menu').classList.remove('open'); }
 
 function openGroupMenu(catId, ev) {
@@ -1457,7 +1410,7 @@ function openGroupMenu(catId, ev) {
   menu.querySelectorAll('[data-cols]').forEach(b => b.onclick = () => {
     const n = +b.dataset.cols;
     cat.cols = n;
-    if (n > 1) cat.w = Math.max(cat.w || 260, n * 170);  // keep columns usably wide
+    if (n > 1) cat.w = Math.max(cat.w || 260, n * 170);
     save(); closeGroupMenu(); renderBoard();
   });
 
@@ -1470,7 +1423,7 @@ function openGroupMenu(catId, ev) {
 document.addEventListener('mousedown', e => {
   const menu = document.getElementById('group-menu');
   if (!menu.classList.contains('open')) return;
-  if (menu.contains(e.target) || e.target.closest('.group-menu-btn')) return;  // let the button toggle itself
+  if (menu.contains(e.target) || e.target.closest('.group-menu-btn')) return;
   closeGroupMenu();
 });
 
@@ -1511,7 +1464,7 @@ function renderGroup(cat, container, state) {
 
   container.appendChild(el);
 
-  // raise z-index on mousedown so this group is always on top while interacting
+  // bring to front
   el.addEventListener('mousedown', () => {
     document.querySelectorAll('.class-group').forEach(g => g.classList.remove('active'));
     el.classList.add('active');
@@ -1521,8 +1474,7 @@ function renderGroup(cat, container, state) {
   const cols = Math.max(1, Math.min(3, cat.cols || 1));
   const subs = cat.subs || [];
 
-  // One droppable section per subcategory (plus a leading unassigned one), so a
-  // card dropped into a section joins that subcategory.
+  // one drop zone per subcategory
   const sections = [];
   if (subs.length) {
     const loose = sortedTasks.filter(t => !t.subId || !subs.find(s => s.id === t.subId));
@@ -1534,7 +1486,6 @@ function renderGroup(cat, container, state) {
 
   const subCollapsed = state.subCollapsed || {};
   sections.forEach(sec => {
-    // the leading ungrouped section has no header, so nothing to collapse it by
     const isCollapsed = !!(sec.id && subCollapsed[cat.id + ':' + sec.id]);
     if (sec.label !== null) {
       const open = sec.tasks.filter(t=>!t.done).length;
@@ -1589,7 +1540,7 @@ function toggleDone(id, e) {
   e.stopPropagation();
   const state = getState();
   const t = state.tasks.find(t=>t.id===id);
-  if (t) { t.done = !t.done; save(); renderAll(); }   // renderAll so the planner updates too
+  if (t) { t.done = !t.done; save(); renderAll(); }   // planner needs the update too
 }
 
 function toggleSubCollapse(catId, subId, e) {
@@ -1644,9 +1595,7 @@ function clearDone(catId) {
   save(); renderAll();
 }
 
-// Resize from any edge or corner. `dirs` is any combination of n/s/e/w.
-// Dragging a north or west edge moves the group's origin as well as its size,
-// so the opposite edge stays anchored. No maximum — only a usable minimum.
+// resize from any side. n/w also move the box
 const MIN_GROUP_W = 200, MIN_GROUP_H = 120;
 
 function initGroupResize(el, handle, cat, dirs) {
@@ -1676,7 +1625,7 @@ function initGroupResize(el, handle, cat, dirs) {
     };
     const onUp = () => {
       el.classList.remove('resizing');
-      save(); renderBoard();   // re-render so the canvas can grow to fit
+      save(); renderBoard();
       document.removeEventListener('mousemove', onMove); document.removeEventListener('mouseup', onUp);
     };
     document.addEventListener('mousemove', onMove); document.addEventListener('mouseup', onUp);
@@ -1692,7 +1641,7 @@ function duplicateTask(id) {
   save(); renderAll();
 }
 
-// ── TASK MODAL ───────────────────────────────────────────────────────────────
+// -- task modal --
 let editingTaskId = null, selectedPriority = '', selectedType = '';
 
 function getTypesForCat(catId) {
@@ -1729,7 +1678,7 @@ function renderTypePills(types, selected) {
   });
   if (isCustom) {
     customWrap.classList.add('show');
-    // 'Custom…_active' only marks the pill as selected — never show it as typed text
+    // dont show the placeholder value as typed text
     if (selected !== 'Custom…_active') customInput.value = selected;
   } else if (!document.getElementById('custom-type-wrap').classList.contains('show')) {
     customInput.value = '';
@@ -1744,8 +1693,7 @@ function populateCatSelect(selectedId) {
   updateCatSwatch();
 }
 
-// Colour the dot beside the category picker and the dialog's top edge, so it's
-// obvious at a glance which category the task belongs to.
+// color the dot and top edge to match the category
 function updateCatSwatch() {
   const id = document.getElementById('f-class').value;
   const color = (getState().categories||[]).find(c => c.id === id)?.color || '#888';
@@ -1754,8 +1702,7 @@ function updateCatSwatch() {
 }
 document.getElementById('f-class').addEventListener('change', updateCatSwatch);
 
-// Subcategory picker follows whichever category is selected; hidden when that
-// category has no subcategories.
+// subcategory dropdown
 function populateSubSelect(catId, selectedSub) {
   const state = getState();
   const cat = (state.categories||[]).find(c => c.id === catId);
@@ -1769,8 +1716,7 @@ function populateSubSelect(catId, selectedSub) {
 
 ['f-time','f-end'].forEach(id => document.getElementById(id).addEventListener('input', updateEndHint));
 
-// Clearing the date drops the times too, since a time needs a date to sit on. Start
-// and End are independent: an end with no start is a "due by" time.
+// clearing the date clears times too. start and end are separate.
 function clearTaskField(which) {
   const date = document.getElementById('f-date');
   const start = document.getElementById('f-time');
@@ -1782,17 +1728,15 @@ function clearTaskField(which) {
   syncClearButtons();
 }
 
-// dstr, not toISOString: the board stores local calendar dates, and an ISO string
-// is UTC, so late in the evening it would hand back tomorrow.
+// dont use toISOString, its UTC and gives tomorrow at night
 function setTaskDate(dayOffset) {
   const d = new Date();
-  d.setDate(d.getDate() + dayOffset);   // setDate rolls months and years over for us
+  d.setDate(d.getDate() + dayOffset);
   document.getElementById('f-date').value = dstr(d);
   syncClearButtons();
 }
 
-// A Clear on an already-empty field would be a button that does nothing, so each
-// one only appears while its field holds a value.
+// only show clear when theres something to clear
 function syncClearButtons() {
   [['f-date','f-date-clear'], ['f-time','f-time-clear'], ['f-end','f-end-clear']].forEach(([field, btn]) => {
     const b = document.getElementById(btn);
@@ -1873,11 +1817,10 @@ function saveTask() {
     endTime: validEnd(document.getElementById('f-time').value, document.getElementById('f-end').value),
     notes: document.getElementById('f-notes').value.trim(),
     priority: selectedPriority, quadrant: document.getElementById('f-quadrant').value,
-    subId: document.getElementById('f-sub').value || '' };   // '' not undefined — Firestore rejects undefined
+    subId: document.getElementById('f-sub').value || '' };   // no undefined (firestore)
   if (!state.tasks) state.tasks = [];
   if (editingTaskId) {
     const existing = state.tasks.find(t=>t.id===editingTaskId);
-    // a custom calendar position belongs to the day it was arranged on
     if (existing.dueDate !== data.dueDate) delete existing.calOrder;
     Object.assign(existing, data);
   } else {
@@ -1892,10 +1835,9 @@ function deleteTask() {
   save(); closeModal('task-modal'); renderAll();
 }
 
-// ── CATEGORY MODAL ───────────────────────────────────────────────────────────
+// -- category modal --
 let editingCatId = null, selectedCatColor = '#64748b', selectedKind = 'class';
-// held as const and refilled in place: the inline oninput handlers in the editor
-// rows resolve these through window, so the reference must never be swapped out
+// dont reassign these, the inline handlers hold a reference
 const editingSubs = [], editingGradeCats = [];
 function setArr(arr, items) { arr.length = 0; (items||[]).forEach(x => arr.push(x)); }
 const DEFAULT_GRADE_CATS = [
@@ -1904,7 +1846,7 @@ const DEFAULT_GRADE_CATS = [
   { id:'hw',    name:'Homework', pct:20 },
 ];
 
-// ── subcategory editor ───────────────────────────────────────────────────────
+// -- subcategories --
 function renderSubEditor() {
   const box = document.getElementById('sub-list');
   if (!editingSubs.length) { box.innerHTML = `<div class="editor-empty">None yet — tasks sit in one flat list.</div>`; return; }
@@ -1922,7 +1864,7 @@ function addSubcat() {
 }
 function removeSubcat(i) { editingSubs.splice(i,1); renderSubEditor(); }
 
-// ── grade weight editor ──────────────────────────────────────────────────────
+// -- grade weights --
 function renderGradeCatEditor() {
   const box = document.getElementById('gw-list');
   const totalEl = document.getElementById('gw-total');
@@ -1956,7 +1898,7 @@ function onTrackGradesToggle() {
   const on = document.getElementById('cat-track-grades').checked;
   document.getElementById('gw-row').style.display = on ? 'block' : 'none';
   if (on && !editingGradeCats.length) {
-    setArr(editingGradeCats, JSON.parse(JSON.stringify(DEFAULT_GRADE_CATS)));  // sensible starting split
+    setArr(editingGradeCats, JSON.parse(JSON.stringify(DEFAULT_GRADE_CATS)));  // default split
     renderGradeCatEditor();
   }
 }
@@ -2001,7 +1943,7 @@ function openCategoryModal(catId) {
   document.getElementById('cat-color-picker').value = color;
   document.getElementById('cat-track-grades').checked = trackGrades;
   selectedCatColor = color;
-  // handle custom kind
+  // custom kind
   const isCustomKind = kind && !['class','general','project','personal','reminder'].includes(kind);
   selectedKind = isCustomKind ? 'custom' : kind;
   buildSwatches(color);
@@ -2012,7 +1954,6 @@ function openCategoryModal(catId) {
   else document.getElementById('cat-kind-custom').value = '';
   renderSubEditor();
   document.getElementById('gw-row').style.display = trackGrades ? 'block' : 'none';
-  // offer the standard split so the weighting is discoverable rather than blank
   if (trackGrades && !editingGradeCats.length) setArr(editingGradeCats, JSON.parse(JSON.stringify(DEFAULT_GRADE_CATS)));
   renderGradeCatEditor();
   document.getElementById('cat-modal').classList.add('open');
@@ -2033,7 +1974,7 @@ function saveCategory() {
   } else {
     kindLabel = KIND_LABELS[selectedKind] || selectedKind;
   }
-  // drop blank rows the user added but never filled in
+  // skip blank rows
   const subs = editingSubs.filter(s => (s.name||'').trim()).map(s => ({ id:s.id, name:s.name.trim() }));
   const gradeCats = trackGrades
     ? editingGradeCats.filter(g => (g.name||'').trim()).map(g => ({ id:g.id, name:g.name.trim(), pct:Number(g.pct)||0 }))
@@ -2044,7 +1985,7 @@ function saveCategory() {
     if (cat) {
       cat.name=name; cat.color=selectedCatColor; cat.kind=finalKind; cat.kindLabel=kindLabel; cat.trackGrades=trackGrades;
       cat.subs = subs; cat.gradeCats = gradeCats;
-      // a task pointing at a deleted subcategory falls back to ungrouped
+      // subcategory got deleted
       const ids = new Set(subs.map(s=>s.id));
       (state.tasks||[]).forEach(t => { if (t.catId===cat.id && t.subId && !ids.has(t.subId)) delete t.subId; });
     }
@@ -2082,16 +2023,10 @@ document.getElementById('cat-color-hex').addEventListener('input', function() {
   }
 });
 
-// ── MODAL UTILS ──────────────────────────────────────────────────────────────
+// -- modals --
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-// Clicking the backdrop closes the dialog — but a click's target is the nearest
-// common ancestor of press and release, so selecting text in a field and letting
-// go outside the panel also reports the overlay and used to discard the edit.
-// Both ends of the gesture have to land on the backdrop for it to count.
-// Even then, a dialog the user has typed into never closes on a backdrop click:
-// the backdrop is the easiest thing in the app to hit by accident (dismissing a
-// native date or time picker is one way), and the cost is the whole edit. Cancel,
-// Save and Escape remain the deliberate ways out.
+// only close on a real backdrop click (dragging a text selection outside used to close it),
+// and never if something was typed in
 function dialogFingerprint(overlay) {
   const parts = [];
   overlay.querySelectorAll('input, select, textarea').forEach(el =>
@@ -2105,7 +2040,6 @@ function dialogFingerprint(overlay) {
   const overlay = document.getElementById(id);
   let pressedBackdrop = false, releasedBackdrop = false;
   let openedWith = null;
-  // every opener fills the form in before adding .open, so this is a true baseline
   new MutationObserver(() => {
     if (overlay.classList.contains('open')) openedWith = dialogFingerprint(overlay);
   }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
@@ -2125,21 +2059,18 @@ function dialogFingerprint(overlay) {
   });
 });
 
-// ── CALENDAR ─────────────────────────────────────────────────────────────────
+// -- calendar --
 let calView = 'month', calWeekOffset = 0;
 const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const SHORT_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const HOURS = Array.from({length:16},(_,i)=>i+7); // 7am–10pm
 
-// ── time ranges ──────────────────────────────────────────────────────────────
+// -- times --
+// end earlier than start = goes past midnight.
+// end with no start = "due by".
 function toMin(t) { if (!t) return null; const [h,m] = t.split(':').map(Number); return h*60 + m; }
 
-// an end time only counts if it actually lands after the start
-// An end earlier on the clock than the start means the block runs past midnight,
-// the way calendars normally read 11pm–1am. Only an end equal to the start is
-// meaningless, so that's the one case thrown away.
-// With no start it is a "due by" time rather than a block, so it stands alone.
 function validEnd(start, end) {
   if (!end) return '';
   if (!start) return end;
@@ -2147,35 +2078,28 @@ function validEnd(start, end) {
 }
 function taskEnd(t) { return validEnd(t.dueTime, t.endTime); }
 
-// The end as minutes from the START day's midnight, so 11pm–1am measures 1500
-// rather than 60. Everything that draws a task or measures its length has to use
-// this: plain toMin(endTime) turns an overnight block inside out.
+// end in minutes from the start days midnight (so can be over 1440)
 function endMinOf(t) {
   const e = taskEnd(t);
-  if (!e || !t.dueTime) return null;     // a bare "due by" has no block to measure
+  if (!e || !t.dueTime) return null;
   const s = toMin(t.dueTime), em = toMin(e);
   return em > s ? em : em + 24*60;
 }
 const crossesMidnight = t => { const e = taskEnd(t); return !!e && !!t.dueTime && toMin(e) < toMin(t.dueTime); };
 
-// ── overdue ──────────────────────────────────────────────────────────────────
-// Past its due moment and still not done. A task due today with no time isn't
-// late until the day is out; one with an end time counts from that end, so a
-// 2–3pm meeting isn't "overdue" at 2:30 while it's still running.
+// -- overdue --
+// timed tasks count from their end time
 function isOverdue(t) {
   if (!t || t.done || !t.dueDate) return false;
   const now = new Date();
   const today = dstr(now);
   if (t.dueDate < today) return true;
   if (t.dueDate > today) return false;
-  // an overnight block isn't late on its start day: endMinOf puts it past 1440.
-  // With no start time, the end time is the deadline.
   const due = t.dueTime ? (endMinOf(t) ?? toMin(t.dueTime)) : (t.endTime ? toMin(t.endTime) : null);
   if (due === null) return false;
   return due < now.getHours()*60 + now.getMinutes();
 }
 
-// "Overdue" on its own once it's a while back; "2d late" while it's still recent.
 function overdueLabel(t) {
   const due = new Date(t.dueDate + 'T00:00:00');
   const today = new Date(); today.setHours(0,0,0,0);
@@ -2193,7 +2117,7 @@ function overdueBadge(t) {
 function timeRange(t) {
   if (!t.dueTime) return t.endTime ? 'by ' + formatTime(t.endTime) : '';
   const e = taskEnd(t);
-  // "+1" so an overnight block reads as ending tomorrow, not earlier the same day
+  // +1 = ends next day
   return formatTime(t.dueTime) + (e ? '–' + formatTime(e) + (crossesMidnight(t) ? ' +1' : '') : '');
 }
 
@@ -2211,16 +2135,12 @@ function updateEndHint() {
   else                        { hint.textContent = 'Add an end time to block out real time on the planner.'; hint.className = 'form-hint'; }
 }
 
-// Lays overlapping blocks out side by side: tasks are swept in start order and
-// packed into the first lane whose previous task has already finished.
-// `shiftOf` lets a caller push some tasks onto a later part of the axis (the
-// planner uses it for tomorrow's small hours), so overlap is judged on the
-// positions actually drawn rather than on raw clock times.
+// put overlapping blocks side by side
 function layoutLanes(tasks, shiftOf) {
   const items = tasks.map(t => {
     const off = shiftOf ? shiftOf(t) : 0;
     const s = toMin(t.dueTime) + off;
-    const e = (endMinOf(t) ?? toMin(t.dueTime) + 30) + off;   // may run past midnight
+    const e = (endMinOf(t) ?? toMin(t.dueTime) + 30) + off;
     return { t, s, e };
   }).sort((a,b) => a.s - b.s || a.e - b.e);
 
@@ -2278,22 +2198,19 @@ function weekNav(dir) {
   renderWeekView();
 }
 
-// ── calendar: custom order within a day ──────────────────────────────────────
-// Purely cosmetic. Chips in a day can be dragged into any order; it's stored as
-// `calOrder` and never touches a task's date or time. A day nobody has arranged
-// keeps its natural time order, and tasks added to an arranged day later land
-// after the ones already placed.
-let calJumpToToday = true;   // only the first render after opening jumps to this month
+// -- order within a day --
+// cosmetic only, saved as calOrder
+let calJumpToToday = true;   // only jump to today when first opened
 
 function sortForCalendar(tasks) {
   const time = t => t.dueTime || '99:99';
   return [...tasks].sort((a,b) =>
-    ((a.calOrder ?? Infinity) - (b.calOrder ?? Infinity)) ||   // Infinity-Infinity is NaN -> falls through
+    ((a.calOrder ?? Infinity) - (b.calOrder ?? Infinity)) ||
     (time(a) < time(b) ? -1 : time(a) > time(b) ? 1 : 0));
 }
 
-// dragging a task to another day
-let calDrag = null;   // { id, from } while something is being dragged
+// -- drag to another day --
+let calDrag = null;   // set while dragging
 
 function makeCalDraggable(el, task, onEnd) {
   el.draggable = true;
@@ -2332,13 +2249,13 @@ function makeDayDropTarget(el, ds) {
   });
 }
 
-// only the date changes, start and end times stay put
+// keeps the times, only the date changes
 function moveTaskToDate(id, ds) {
   const t = (getState().tasks||[]).find(x => x.id === id);
   calDrag = null;
   if (!t || t.dueDate === ds) return;
   t.dueDate = ds;
-  delete t.calOrder;   // that position belonged to the old day
+  delete t.calOrder;
   save();
   renderAll();
 }
@@ -2346,7 +2263,7 @@ function moveTaskToDate(id, ds) {
 function initCalendarReorder(cell) {
   cell.addEventListener('dragover', e => {
     const dragging = cell.querySelector('.cal-task-chip.dragging-task');
-    if (!dragging) return;               // reordering stays within the one day
+    if (!dragging) return;               // same day only
     e.preventDefault();
     e.dataTransfer.dropEffect = 'move';
     const after = [...cell.querySelectorAll('.cal-task-chip:not(.dragging-task)')]
@@ -2359,13 +2276,13 @@ function initCalendarReorder(cell) {
 function commitCalOrder(cell, draggedId) {
   const state = getState();
   const dragged = (state.tasks||[]).find(x => x.id === draggedId);
-  if (!dragged || dragged.dueDate !== cell.dataset.date) return;   // it moved to another day
+  if (!dragged || dragged.dueDate !== cell.dataset.date) return;
   let changed = false;
   cell.querySelectorAll('.cal-task-chip').forEach((chip, i) => {
     const t = (state.tasks||[]).find(x => x.id === chip.dataset.taskId);
     if (t && t.calOrder !== i) { t.calOrder = i; changed = true; }
   });
-  if (changed) { save(); renderCalendar(); }   // a drop back in place isn't an edit
+  if (changed) { save(); renderCalendar(); }
 }
 
 function renderMonthScroll() {
@@ -2419,8 +2336,8 @@ function renderMonthScroll() {
         const chip = document.createElement('div');
         chip.className = 'cal-task-chip';
         chip.dataset.taskId = t.id;
-        chip.style.borderColor = (cat?.color||'#888') + '66';   // faint outline on every side…
-        chip.style.borderLeftColor = cat?.color||'#888';         // …strong accent on the left
+        chip.style.borderColor = (cat?.color||'#888') + '66';
+        chip.style.borderLeftColor = cat?.color||'#888';
         chip.style.background = (cat?.color||'#888')+'18';
         chip.style.color = cat?.color||'#444';
         chip.textContent = ((t.dueTime || t.endTime) ? timeRange(t)+' · ' : '') + t.title;
@@ -2430,12 +2347,11 @@ function renderMonthScroll() {
         makeCalDraggable(chip, t, () => commitCalOrder(cell, t.id));
         cell.appendChild(chip);
       });
-      if (dayTasks.length > 1) initCalendarReorder(cell);   // nothing to order with one
+      if (dayTasks.length > 1) initCalendarReorder(cell);
       grid.appendChild(cell);
     }
 
-    // Fill out the final week. Without these the grid ends mid-row and the bare
-    // slots let the container's border-coloured background show through as blocks.
+    // fill out the last week so the grid isnt ragged
     const trailing = (7 - ((first + daysInMonth) % 7)) % 7;
     for (let j = 1; j <= trailing; j++) {
       const el = document.createElement('div');
@@ -2448,8 +2364,7 @@ function renderMonthScroll() {
     wrap.appendChild(block);
   }
 
-  // Jump to this month only when first opening the calendar. Every other
-  // re-render (editing a task, reordering a day) keeps you where you'd scrolled.
+  // otherwise stay where you were scrolled
   if (calJumpToToday) {
     calJumpToToday = false;
     const cur = document.getElementById('cal-current-month');
@@ -2473,7 +2388,6 @@ function renderWeekView() {
   const outer = document.createElement('div');
   outer.className = 'week-outer';
 
-  // Nav row
   const navRow = document.createElement('div');
   navRow.className = 'week-nav-row';
   const rangeLabel = `${SHORT_MONTHS[days[0].getMonth()]} ${days[0].getDate()} – ${SHORT_MONTHS[days[6].getMonth()]} ${days[6].getDate()}, ${days[6].getFullYear()}`;
@@ -2487,7 +2401,7 @@ function renderWeekView() {
   const scrollWrap = document.createElement('div');
   scrollWrap.className = 'week-scroll';
 
-  // Sticky day-header row
+  // day headers
   const stickyHdr = document.createElement('div');
   stickyHdr.style.cssText = 'display:flex;position:sticky;top:0;z-index:8;background:var(--bg);border-bottom:1px solid var(--border);';
   const corner = document.createElement('div');
@@ -2506,7 +2420,6 @@ function renderWeekView() {
   });
   scrollWrap.appendChild(stickyHdr);
 
-  // All-day row
   const adRow = document.createElement('div');
   adRow.style.cssText = 'display:flex;border-bottom:2px solid var(--border);background:var(--surface2);min-height:32px;';
   const adLabel = document.createElement('div');
@@ -2533,11 +2446,10 @@ function renderWeekView() {
   });
   scrollWrap.appendChild(adRow);
 
-  // Time grid body
   const bodyRow = document.createElement('div');
   bodyRow.style.cssText = 'display:flex;';
 
-  // Time labels column
+  // hour labels
   const timeCol = document.createElement('div');
   timeCol.style.cssText = 'width:52px;flex-shrink:0;';
   HOURS.forEach(h => {
@@ -2548,7 +2460,7 @@ function renderWeekView() {
   });
   bodyRow.appendChild(timeCol);
 
-  // Day columns with time slots + timed events
+  // day columns
   days.forEach(day => {
     const ds = `${day.getFullYear()}-${String(day.getMonth()+1).padStart(2,'0')}-${String(day.getDate()).padStart(2,'0')}`;
     const timedTasks = (state.tasks||[]).filter(t => t.dueDate===ds && t.dueTime && !t.done);
@@ -2572,7 +2484,6 @@ function renderWeekView() {
       const ev = document.createElement('div');
       ev.className = 'week-event-block';
       const leftPct = (lane / lanes) * 100, widthPct = (1 / lanes) * 100;
-      // 1px inset top and bottom so back-to-back tasks show a gap, plus a faint outline
       const col = cat?.color || '#888';
       ev.style.cssText = `top:${topPx + 1}px;height:${Math.max(18, hPx - 2)}px;left:calc(2px + (100% - 4px) * ${leftPct/100});` +
         `width:calc((100% - 4px) * ${widthPct/100} - 2px);right:auto;` +
@@ -2595,7 +2506,7 @@ function renderWeekView() {
   wrap.appendChild(outer);
 }
 
-// ── MATRIX ───────────────────────────────────────────────────────────────────
+// -- matrix --
 function renderMatrix() {
   const state = getState();
   ['q1','q2','q3','q4'].forEach(q => {
@@ -2613,7 +2524,7 @@ function renderMatrix() {
   });
 }
 
-// ── GRADES ───────────────────────────────────────────────────────────────────
+// -- grades --
 let gradeTarget = null;
 function renderGrades() {
   const state = getState();
@@ -2634,9 +2545,7 @@ function renderGrades() {
     let body = '', avg = null;
 
     if (gcs.length) {
-      // Weighted: each category averages on its own, then those averages are
-      // combined by weight. Weights are rescaled if they don't total 100, and
-      // a category with no grades yet is skipped rather than counted as zero.
+      // weighted average, empty categories dont count
       let weighted = 0, usedWeight = 0;
       body = gcs.map(gc => {
         const es = entries.map((e,i)=>({e,i})).filter(({e}) => (e.gcId || gcs[0].id) === gc.id);
@@ -2687,7 +2596,7 @@ function saveGrade() {
   const state=getState();
   if(!state.grades)state.grades={};
   if(!state.grades[gradeTarget])state.grades[gradeTarget]=[];
-  const gcId = document.getElementById('gf-cat').value || '';   // '' not undefined — Firestore rejects undefined
+  const gcId = document.getElementById('gf-cat').value || '';
   state.grades[gradeTarget].push({name,score,total,gcId});
   save(); closeModal('grade-modal'); renderGrades();
 }
@@ -2698,7 +2607,7 @@ function deleteGrade(catId,idx){
   save(); renderGrades();
 }
 
-// ── DAILY PLANNER ────────────────────────────────────────────────────────────
+// -- planner --
 let plannerSelectedDate = new Date();
 let plannerMiniCalDate = new Date();
 
@@ -2718,12 +2627,10 @@ function plannerMiniNav(dir) {
   renderPlannerMiniCal();
 }
 
-// Step one day at a time. Passing an out-of-range day number to the Date
-// constructor rolls month and year over on its own.
+// Date handles month/year rollover
 function plannerDayNav(dir) {
   const d = plannerSelectedDate;
   plannerSelectedDate = new Date(d.getFullYear(), d.getMonth(), d.getDate() + dir);
-  // keep the side panel following along when we cross into another month
   plannerMiniCalDate = new Date(plannerSelectedDate.getFullYear(), plannerSelectedDate.getMonth(), 1);
   renderPlannerView();
 }
@@ -2778,19 +2685,14 @@ function renderPlannerMiniCal() {
   }
 }
 
-// ── the planner's day, on a "virtual hour" axis ──────────────────────────────
-// The grid runs 5am → 11pm, then keeps going into 12am–5am of the *following*
-// morning, so a late night reads as one continuous stretch. Virtual hours 0–23
-// are the selected day; 24–28 are the next day's 12am–4am. This day's own
-// early hours fold away above, behind a button.
-const MORNING_END = 6;   // this day's foldaway early block: 12am–5am, the 5am hour included
-const NIGHT_END   = 5;   // tomorrow's late-night tail below the grid: 12am–4am
-const HOUR_PX = 64;            // height of one hour on the planner grid — the single source of truth
+// hours past 24 are the next morning, so a late night stays on one screen
+const MORNING_END = 6;   // 12am-5am, hidden by default
+const NIGHT_END   = 5;   // next day 12am-4am
+const HOUR_PX = 64;
 let showMorning = (() => { try { return localStorage.getItem('board-morning') === '1'; } catch(e) { return false; } })();
 let showNight   = (() => { try { return localStorage.getItem('board-night')   === '1'; } catch(e) { return false; } })();
 
-// How finely drags and resizes snap on the planner. A per-device view preference,
-// so it lives in localStorage rather than the synced board.
+// drag/resize step, remembered per device
 const SNAP_CHOICES = [5, 10, 15, 30];
 let plannerSnap = (() => {
   try { const v = Number(localStorage.getItem('board-snap')); return SNAP_CHOICES.includes(v) ? v : 15; }
@@ -2821,9 +2723,9 @@ function toggleNight() {
   renderPlannerDay();
 }
 
-const vStartHour = () => showMorning ? 0 : MORNING_END;   // this day's small hours, above
-const dayEndV    = () => showNight ? 24 + NIGHT_END : 24; // tomorrow's, below
-const vFromDayMin = (day, mins) => day * 24 * 60 + mins;   // -> position on the axis
+const vStartHour = () => showMorning ? 0 : MORNING_END;
+const dayEndV    = () => showNight ? 24 + NIGHT_END : 24;
+const vFromDayMin = (day, mins) => day * 24 * 60 + mins;
 const dayOfV  = v => (v >= 24*60 ? 1 : 0);
 const minsOfV = v => v % (24*60);
 
@@ -2833,14 +2735,14 @@ function plannerDateOffset(n) {
   return d;
 }
 
-// ── drag-to-schedule ─────────────────────────────────────────────────────────
+// -- drag to schedule --
 let plannerDragTaskId = null;
 
 function hhmmOf(mins) {
   return String(Math.floor(mins/60)%24).padStart(2,'0') + ':' + String(mins%60).padStart(2,'0');
 }
 
-// Pointer position on the grid -> a snapped point on the virtual axis.
+// mouse position -> snapped minutes
 function vFromY(timeline, clientY) {
   const y = clientY - timeline.getBoundingClientRect().top;
   const raw = vStartHour()*60 + (y / HOUR_PX) * 60;
@@ -2852,19 +2754,17 @@ function scheduleTaskAt(taskId, v) {
   const state = getState();
   const t = (state.tasks||[]).find(x => x.id === taskId);
   if (!t) return;
-  // keep the block's length when it's being moved rather than newly scheduled
+  // keep the same length
   const start = t.dueTime ? toMin(t.dueTime) : null;
-  const end   = endMinOf(t);                       // past 1440 when it already crossed midnight
+  const end   = endMinOf(t);
   const dur   = (start !== null && end !== null) ? end - start : null;
 
   const mins = minsOfV(v);
-  const newDate = dstr(plannerDateOffset(dayOfV(v)));   // bottom rows belong to the next day
-  if (t.dueDate !== newDate) delete t.calOrder;         // its calendar position was for the old day
+  const newDate = dstr(plannerDateOffset(dayOfV(v)));
+  if (t.dueDate !== newDate) delete t.calOrder;
   t.dueDate = newDate;
   t.dueTime = hhmmOf(mins);
-  // a moved block keeps its length; one placed without a length gets 30 minutes.
-  // hhmmOf wraps the clock, so a block landing near midnight runs on into the
-  // small hours instead of being truncated at 11:59pm.
+  // default 30 min
   t.endTime = hhmmOf(mins + (dur !== null ? dur : 30));
   save();
   renderAll();
@@ -2878,8 +2778,7 @@ function makePlannerDraggable(el, taskId) {
     ended = false;
     e.dataTransfer.effectAllowed = 'move';
     e.dataTransfer.setData('text/plain', taskId);
-    // deferred a frame so the drag ghost isn't captured faded — but skipped if
-    // the drag already finished, or the card would stay dimmed forever
+    // wait a frame so the drag image isnt faded
     requestAnimationFrame(() => { if (!ended) el.classList.add('dragging-task'); });
   });
   el.addEventListener('dragend', () => {
@@ -2892,11 +2791,7 @@ function makePlannerDraggable(el, taskId) {
   });
 }
 
-// ── resizing blocks from their top or bottom edge ────────────────────────────
-// Top edge moves the start, bottom edge moves the end, in 15-minute steps, never
-// shorter than 15 minutes. Uses plain mouse events rather than the HTML5 drag
-// that moves blocks, so that drag is paused while an edge is held.
-// step and minimum length both follow the chosen snap
+// -- resizing --
 
 function addResizeHandles(block, t, shift) {
   ['top', 'bottom'].forEach(edge => {
@@ -2905,15 +2800,14 @@ function addResizeHandles(block, t, shift) {
     handle.title = edge === 'top' ? 'Drag to change the start time' : 'Drag to change the end time';
     handle.addEventListener('mousedown', e => {
       e.preventDefault(); e.stopPropagation();
-      block.draggable = false;                              // no move-drag mid-resize
+      block.draggable = false;
       block.classList.add('resizing');
-      document.body.classList.add('planner-resizing');      // freeze everything else
+      document.body.classList.add('planner-resizing');
       const pxPerMin  = HOUR_PX / 60;
       const origStart = toMin(t.dueTime);
-      const origEnd   = endMinOf(t) ?? origStart + 30;      // a point task reads as 30m
+      const origEnd   = endMinOf(t) ?? origStart + 30;
       const gridStart = vStartHour() * 60;
-      // the bottom of the visible grid, expressed in this block's own minutes, so
-      // the edge can be pulled down through midnight into the late-night rows
+      // lowest the bottom edge can go
       const maxEnd    = dayEndV() * 60 - shift;
       const startY    = e.clientY;
       const textEl    = block.querySelector('.planner-block-text');
@@ -2923,10 +2817,10 @@ function addResizeHandles(block, t, shift) {
         const dm = Math.round(((ev.clientY - startY) / pxPerMin) / plannerSnap) * plannerSnap;
         if (edge === 'top') newStart = Math.max(0, Math.min(origStart + dm, origEnd - plannerSnap));
         else                newEnd   = Math.min(maxEnd, Math.max(origEnd + dm, origStart + plannerSnap));
-        // live preview only — nothing is saved until the mouse is released
+        // preview, saves on mouseup
         const drawS = Math.max(newStart + shift, gridStart);
-        block.style.top    = ((drawS - gridStart) * pxPerMin + 1) + 'px';          // same 1px inset as a render,
-        block.style.height = Math.max(20, (newEnd + shift - drawS) * pxPerMin - 2) + 'px';   // so nothing jumps on release
+        block.style.top    = ((drawS - gridStart) * pxPerMin + 1) + 'px';
+        block.style.height = Math.max(20, (newEnd + shift - drawS) * pxPerMin - 2) + 'px';
         textEl.textContent = `${formatTime(hhmmOf(newStart))}–${formatTime(hhmmOf(newEnd))}  ${t.title}`;
       };
       const onUp = () => {
@@ -2935,9 +2829,9 @@ function addResizeHandles(block, t, shift) {
         block.draggable = true;
         block.classList.remove('resizing');
         document.body.classList.remove('planner-resizing');
-        block.dataset.justResized = '1';                    // swallow the click that follows
+        block.dataset.justResized = '1';                    // ignore the click after resizing
         setTimeout(() => { delete block.dataset.justResized; }, 0);
-        if (newStart === origStart && newEnd === origEnd) return;   // released where it started
+        if (newStart === origStart && newEnd === origEnd) return;
         const task = (getState().tasks||[]).find(x => x.id === t.id);
         if (!task) return;
         task.dueTime = hhmmOf(newStart);
@@ -2953,7 +2847,7 @@ function addResizeHandles(block, t, shift) {
 
 function renderPlannerDay() {
   const state = getState();
-  syncSnapButtons();                 // keep the highlighted step right across reloads and re-renders
+  syncSnapButtons();
   const ds = dstr(plannerSelectedDate);
   document.getElementById('planner-day-title').textContent = plannerSelectedDate.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'});
   const onToday = dstr(plannerSelectedDate) === dstr(new Date());
@@ -2969,8 +2863,7 @@ function renderPlannerDay() {
   const timedTasks = dayTasks.filter(t=>t.dueTime)
                              .sort((a,b) => a.dueTime < b.dueTime ? -1 : a.dueTime > b.dueTime ? 1 : 0);
 
-  // Tomorrow's small hours hang off the bottom of the grid, so "up until 2am"
-  // reads as part of tonight rather than jumping to another day.
+  // tomorrows early hours show at the bottom
   const nextDs = dstr(plannerDateOffset(1));
   const nextEarly = (state.tasks||[])
     .filter(t => t.dueDate === nextDs && t.dueTime && toMin(t.dueTime) < NIGHT_END*60)
@@ -2989,8 +2882,7 @@ function renderPlannerDay() {
     : '▾  Show late night hours (12am – 4am)' + (nextEarly.length ? `  ·  ${nextEarly.length} scheduled` : '');
   nb.classList.toggle('has-hidden', !showNight && nextEarly.length > 0);
 
-  // Agenda across the top: every task for the day, so nothing hides further down
-  // the scroll. Timed items first in clock order, then the all-day ones.
+  // list of the days tasks
   const agendaCard = (t, showTime) => {
     const cat = (state.categories||[]).find(c=>c.id===t.catId);
     const color = cat?.color || '#888';
@@ -3015,7 +2907,7 @@ function renderPlannerDay() {
   const timeline = document.getElementById('planner-timeline');
   timeline.innerHTML = '';
 
-  // drop target: dragging a task onto the grid schedules it at the snapped time
+  // drop onto the grid
   const hint = document.createElement('div');
   hint.className = 'planner-drop-hint';
   hint.style.display = 'none';
@@ -3048,7 +2940,7 @@ function renderPlannerDay() {
   for (let v = vStartHour(); v < dayEndV(); v++) {
     const day = v >= 24 ? 1 : 0, h = v % 24;
     const row = document.createElement('div');
-    // recessed: this day's small hours at the top, and tomorrow's at the bottom
+    // shade the off hours
     row.className = 'planner-hour-row' + ((day === 1 || h < MORNING_END) ? ' off-hours' : '');
     row.style.height = HOUR_PX + 'px';
     const lbl = document.createElement('div');
@@ -3069,26 +2961,19 @@ function renderPlannerDay() {
   }
 
   const gridStart = vStartHour() * 60;
-  // Draw only what reaches the visible part of the grid. A task sitting wholly in
-  // the folded-away morning is summarised on the "Show morning hours" button
-  // (and listed in the agenda) instead of being drawn above the top edge.
+  // skip stuff hidden in the folded morning
   const reachesGrid = t => endMinOf(t) !== null ? endMinOf(t) > gridStart : toMin(t.dueTime) >= gridStart;
   const onGrid = showNight ? [...timedTasks.filter(reachesGrid), ...nextEarly] : timedTasks.filter(reachesGrid);
   layoutLanes(onGrid, t => t.dueDate === nextDs ? 24*60 : 0).forEach(({ t, s, e, lane, lanes }) => {
     const hasEnd = !!taskEnd(t);
-    const drawS = Math.max(s, gridStart);   // a block that began in the hidden morning starts at the top edge
-    const drawE = Math.min(e, dayEndV() * 60);   // and one running past the last row stops at the bottom edge
+    const drawS = Math.max(s, gridStart);
+    const drawE = Math.min(e, dayEndV() * 60);
     const topPx = ((drawS - gridStart) / 60) * HOUR_PX;
-    const hPx = hasEnd ? Math.max(22, ((drawE - drawS) / 60) * HOUR_PX) : 28;   // real duration when known
+    const hPx = hasEnd ? Math.max(22, ((drawE - drawS) / 60) * HOUR_PX) : 28;
     const cat = (state.categories||[]).find(c=>c.id===t.catId);
     const block = document.createElement('div');
     block.className = 'planner-block' + (t.done ? ' done-block' : '') + (hasEnd ? ' has-end' : '');
-    // share the width when blocks overlap so neither is hidden behind the other
     const leftPct = (lane / lanes) * 100, widthPct = (1 / lanes) * 100;
-    // Telling same-category blocks apart: a 1px inset top and bottom (so back-to-back
-    // tasks show a gap instead of fusing into one tall block) and a faint outline on
-    // every side, with the strong accent kept on the left. The tint sits over an
-    // opaque base so a block looks the same on a shaded overnight row.
     const col = cat?.color || '#888';
     block.style.cssText =
       `top:${topPx + 1}px;height:${Math.max(20, hPx - 2)}px;left:calc(60px + (100% - 68px) * ${leftPct/100});` +
@@ -3101,19 +2986,16 @@ function renderPlannerDay() {
     block.title = timeRange(t) + ' · ' + t.title;
     block.querySelector('.planner-block-cb').onclick = (e) => toggleDone(t.id, e);
     block.onclick = (e) => { e.stopPropagation(); if (block.dataset.justResized) return; openEditTask(t.id); };
-    makePlannerDraggable(block, t.id);      // already-scheduled blocks can be moved too
+    makePlannerDraggable(block, t.id);
     addResizeHandles(block, t, t.dueDate === nextDs ? 24*60 : 0);
     timeline.appendChild(block);
   });
 
-  timeline.appendChild(hint);   // last, so the marker paints above every block
+  timeline.appendChild(hint);
   updateNowLine();
 }
 
-// ── current-time line ────────────────────────────────────────────────────────
-// Drawn on today's view, and also on yesterday's while it's still the small
-// hours — "now" then sits in yesterday's late-night tail. Repositioned on a
-// timer without a re-render, so it glides without disturbing anything.
+// -- current time line --
 function updateNowLine() {
   const timeline = document.getElementById('planner-timeline');
   if (!timeline) return;
@@ -3140,19 +3022,17 @@ setInterval(updateNowLine, 30000);
 function openPlannerAdd(prefillTime, dayOffset) {
   const state = getState();
   const cats = state.categories || [];
-  // Prefer a Daily Planner category if one exists, otherwise just file it under
-  // the first category — you can change it in the dropdown. Only conjure a new
-  // category when the board has none at all, so deleting it actually sticks.
+  // use the planner category if there is one
   let catId = cats.find(c => c.id === 'planner')?.id || cats[0]?.id;
   if (!catId) { ensurePlannerCategory(); catId = 'planner'; }
   openAddTask(catId, dstr(plannerDateOffset(dayOffset || 0)), prefillTime || '');
-  if (prefillTime) {                   // an hour picked on the planner starts as a 30-minute block
-    document.getElementById('f-end').value = hhmmOf(toMin(prefillTime) + 30);   // wraps past midnight
+  if (prefillTime) {
+    document.getElementById('f-end').value = hhmmOf(toMin(prefillTime) + 30);
     updateEndHint();
   }
 }
 
-// ── ICS ──────────────────────────────────────────────────────────────────────
+// -- ics export --
 function exportICS() {
   const state=getState();
   const tasks=(state.tasks||[]).filter(t=>t.dueDate&&!t.done);
@@ -3163,11 +3043,9 @@ function exportICS() {
     const d=t.dueDate.replace(/-/g,'');
     let startLine, endLine;
     if (t.dueTime) {
-      // a real timed event, so it lands at the right hour in other calendar apps
       const hhmm = s => s.replace(':','') + '00';
-      const endMin = endMinOf(t) ?? toMin(t.dueTime) + 60;   // default 1h
-      // an overnight block ends on the following date, or the event would finish
-      // before it starts and other calendar apps would reject it
+      const endMin = endMinOf(t) ?? toMin(t.dueTime) + 60;
+      // overnight events end on the next date
       let endD = d;
       if (endMin >= 24*60) { const x = new Date(t.dueDate + 'T00:00:00'); x.setDate(x.getDate() + 1); endD = dstr(x).replace(/-/g,''); }
       const eh = String(Math.floor(endMin/60) % 24).padStart(2,'0'), em = String(endMin%60).padStart(2,'0');
@@ -3185,22 +3063,17 @@ function exportICS() {
   a.download='planner.ics'; a.click();
 }
 
-// ── RENDER ALL ────────────────────────────────────────────────────────────────
+// -- render all --
 function renderAll() {
   renderBoard();
   if(currentView==='calendar')renderCalendar();
   if(currentView==='matrix')renderMatrix();
   if(currentView==='grades')renderGrades();
   if(currentView==='planner')renderPlannerView();
-  overdueSignature = currentOverdueSignature();   // what's drawn now matches the clock
+  overdueSignature = currentOverdueSignature();
 }
 
-// ── keeping "overdue" current without a disruptive redraw ────────────────────
-// Overdue is worked out while a card is drawn, so a deadline passing on an idle
-// page would otherwise go unnoticed until something else triggered a render —
-// the tab left open overnight being the case that actually matters. This ticks
-// once a minute but only redraws when a task has genuinely crossed the line,
-// and never in the middle of a drag or while a dialog is open.
+// re-check overdue every minute
 let overdueSignature = '';
 
 function currentOverdueSignature() {
@@ -3211,18 +3084,17 @@ function midInteraction() {
   return !!document.querySelector('.modal-overlay.open')
       || !!document.querySelector('.dragging-task')
       || !!document.querySelector('.class-group.dragging, .class-group.resizing')
-      || document.body.classList.contains('planner-resizing');   // don't redraw under a held edge
+      || document.body.classList.contains('planner-resizing');
 }
 
 function refreshOverdue() {
   if (!currentUser) return;
-  if (currentOverdueSignature() === overdueSignature) return;  // nothing changed
-  if (midInteraction()) return;                                // retry on the next tick
+  if (currentOverdueSignature() === overdueSignature) return;
+  if (midInteraction()) return;
   renderAll();
 }
 
 setInterval(refreshOverdue, 60000);
-// a backgrounded tab has its timers throttled, so re-check the moment it returns
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshOverdue(); });
 
 document.addEventListener('keydown',e=>{
@@ -3236,7 +3108,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-// ── expose functions for inline onclick handlers ──────────────────────────────
+// for the inline onclicks
 window.switchView = switchView;
 window.exportICS = exportICS;
 window.openCategoryModal = openCategoryModal;
